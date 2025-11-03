@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Apply — MyFinanceClub</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <h1>MyFinanceClub</h1>
+      <p class="tag">Loan Application</p>
+    </div>
+    <nav class="nav">
+      <a class="btn" href="index.html">← Back to Home</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section id="apply" class="card">
+    <h2>Apply — 4 Step Application</h2>
+    <div id="wizard">
+      <div id="progress" class="progress" aria-hidden="true">
+        <div class="step active" data-step="1">1<br><small>Loan</small></div>
+        <div class="step" data-step="2">2<br><small>Financials</small></div>
+        <div class="step" data-step="3">3<br><small>Banking</small></div>
+        <div class="step" data-step="4">4<br><small>Docs</small></div>
+      </div>
+
+      <!-- Stage 1 -->
+      <form id="stage1" class="stage" autocomplete="off">
+        <h3>Stage 1 — Loan Details</h3>
+        <label>Full name<input id="s1_name" placeholder="John Doe" required /></label>
+        <label>Employee number<input id="s1_employee" placeholder="123456" required /></label>
+        <label>Email<input id="s1_email" type="email" placeholder="you@example.com" required /></label>
+        <label>Phone<input id="s1_phone" placeholder="+27 82 000 0000" required /></label>
+        <label>Loan amount (ZAR) — max R8,000<input id="s1_principal" type="number" min="1" max="8000" step="0.01" placeholder="e.g. 1500.00" required /></label>
+        <label>Interest rate (%)<input id="s1_interest" type="number" value="40" readonly /></label>
+        <label>Due date<input id="s1_due" type="date" required /></label>
+
+        <div class="calc-row">
+          <div class="calc highlight">Amount Payable: <span id="calc_amount">R 0.00</span></div>
+          <div class="calc highlight">Late Fee (max 3 days): <span id="calc_lateFee">R 0.00</span></div>
+        </div>
+
+        <div class="signature-row">
+          <div>
+            <label>Sign (draw)</label>
+            <canvas id="sig" width="400" height="120" aria-label="Signature Pad"></canvas>
+            <div class="sig-controls">
+              <button type="button" id="clearSig" class="btn">Clear</button>
+            </div>
+          </div>
+          <div>
+            <label>Or type full name as signature<input id="s1_typedSignature" placeholder="Type full name here" /></label>
+            <p class="muted">Either draw your signature or type your full name — both are accepted.</p>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn primary" id="toStage2">Continue</button>
+        </div>
+      </form>
+
+      <!-- Stage 2 -->
+      <form id="stage2" class="stage hidden" autocomplete="off">
+        <h3>Stage 2 — Income & Expenditure</h3>
+        <p class="muted">Provide your monthly income and outgoings so we can confirm affordability. Totals update as you type.</p>
+
+        <details open class="group">
+          <summary><strong>A. Total Monthly Income</strong></summary>
+          <div class="group-grid">
+            <label>Basic salary<input id="inc_basic" type="number" step="0.01" /></label>
+            <label>Allowances<input id="inc_allow" type="number" step="0.01" /></label>
+            <label>Commissions / Bonuses<input id="inc_comm" type="number" step="0.01" /></label>
+            <label>Interest / Investment<input id="inc_interest" type="number" step="0.01" /></label>
+            <label>Maintenance received<input id="inc_maintenance" type="number" step="0.01" /></label>
+            <label>Rental income<input id="inc_rental" type="number" step="0.01" /></label>
+            <label>Pension income<input id="inc_pension" type="number" step="0.01" /></label>
+            <label>Other income 1<input id="inc_other1" type="number" step="0.01" /></label>
+            <label>Other income 2<input id="inc_other2" type="number" step="0.01" /></label>
+          </div>
+          <div class="calc">Total Income: <strong id="calc_income">R 0.00</strong></div>
+        </details>
+
+        <details class="group">
+          <summary><strong>b1. Salary Deductions</strong></summary>
+          <div class="group-grid">
+            <label>Tax<input id="ded_tax" type="number" step="0.01" /></label>
+            <label>Pension contributions<input id="ded_pension" type="number" step="0.01" /></label>
+            <label>UIF<input id="ded_uif" type="number" step="0.01" /></label>
+            <label>Medical aid<input id="ded_medical" type="number" step="0.01" /></label>
+            <label>Other deductions<input id="ded_other" type="number" step="0.01" /></label>
+          </div>
+          <div class="calc">Total Deductions: <strong id="calc_deductions">R 0.00</strong></div>
+        </details>
+
+        <details class="group">
+          <summary><strong>b2. Debt Repayments</strong></summary>
+          <div class="group-grid">
+            <label>Home loan / Mortgage<input id="debt_home" type="number" step="0.01" /></label>
+            <label>Vehicle finance<input id="debt_vehicle" type="number" step="0.01" /></label>
+            <label>Personal loans<input id="debt_personal" type="number" step="0.01" /></label>
+            <label>Credit cards<input id="debt_cards" type="number" step="0.01" /></label>
+            <label>Retail account repayments<input id="debt_retail" type="number" step="0.01" /></label>
+            <label>Insurance / premiums<input id="debt_insurance" type="number" step="0.01" /></label>
+            <label>DStv / Subscriptions<input id="debt_dstv" type="number" step="0.01" /></label>
+            <label>Other debt 1<input id="debt_other1" type="number" step="0.01" /></label>
+            <label>Other debt 2<input id="debt_other2" type="number" step="0.01" /></label>
+          </div>
+          <div class="calc">Total Debt Repayments: <strong id="calc_debtrepay">R 0.00</strong></div>
+        </details>
+
+        <details class="group">
+          <summary><strong>b3. Living Expenses</strong></summary>
+          <div class="group-grid">
+            <label>Rent / Bond repayments<input id="lx_rent" type="number" step="0.01" /></label>
+            <label>Groceries<input id="lx_groceries" type="number" step="0.01" /></label>
+            <label>Transport / fuel<input id="lx_transport" type="number" step="0.01" /></label>
+            <label>Electricity / Rates<input id="lx_electricity" type="number" step="0.01" /></label>
+            <label>Water / sewerage<input id="lx_water" type="number" step="0.01" /></label>
+            <label>Phone / Data<input id="lx_phone" type="number" step="0.01" /></label>
+            <label>Education / School fees<input id="lx_education" type="number" step="0.01" /></label>
+            <label>Medical / Healthcare<input id="lx_medical" type="number" step="0.01" /></label>
+            <label>Entertainment / personal<input id="lx_entertain" type="number" step="0.01" /></label>
+            <label>Other living expense 1<input id="lx_other1" type="number" step="0.01" /></label>
+            <label>Other living expense 2<input id="lx_other2" type="number" step="0.01" /></label>
+          </div>
+          <div class="calc">Total Living Expenses: <strong id="calc_living">R 0.00</strong></div>
+        </details>
+
+        <div class="summary calc">
+          <div>Total Monthly Expenses (B = b1 + b2 + b3): <strong id="calc_B">R 0.00</strong></div>
+          <div>Net Monthly Income (A − b1): <strong id="calc_net">R 0.00</strong></div>
+          <div>Monthly Surplus / Deficit (A − B): <strong id="calc_surplus">R 0.00</strong></div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn" id="backTo1">Back</button>
+          <button type="button" class="btn primary" id="toStage3">Continue</button>
+        </div>
+      </form>
+
+      <!-- Stage 3 -->
+      <form id="stage3" class="stage hidden" autocomplete="off">
+        <h3>Stage 3 — Banking Details</h3>
+        <label>Bank name<input id="bank_name" required /></label>
+        <label>Account holder name<input id="bank_holder" required /></label>
+        <label>Account number<input id="bank_account" required /></label>
+        <label>Branch code<input id="bank_branch" required /></label>
+        <label>Account type
+          <select id="bank_type" required>
+            <option value="">Select...</option>
+            <option value="cheque">Cheque</option>
+            <option value="savings">Savings</option>
+          </select>
+        </label>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn" id="backTo2">Back</button>
+          <button type="button" class="btn primary" id="toStage4">Continue</button>
+        </div>
+      </form>
+
+      <!-- Stage 4 -->
+      <form id="stage4" class="stage hidden" autocomplete="off">
+        <h3>Stage 4 — Upload Documents</h3>
+        <p>Please upload the required documents in the order shown; all four are required to submit.</p>
+        <label>1. South African ID<input id="doc_id" type="file" accept=".pdf,image/*" required /></label>
+        <label>2. Latest payslip<input id="doc_payslip" type="file" accept=".pdf,image/*" required /></label>
+        <label>3. 3 months bank statement<input id="doc_bank" type="file" accept=".pdf,image/*" required /></label>
+        <label>4. Proof of residence<input id="doc_proof" type="file" accept=".pdf,image/*" required /></label>
+        <div id="fileList"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn" id="backTo3">Back</button>
+          <button type="button" class="btn primary" id="submitApp">Submit Application</button>
+        </div>
+      </form>
+
+      <div id="submitStatus" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> MyFinanceClub — All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
