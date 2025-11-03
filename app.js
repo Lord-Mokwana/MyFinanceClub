@@ -1,6 +1,6 @@
 // app.js - MyFinanceClub Web App v2 (Apply page only)
 // Replace SCRIPT_URL with your deployed Apps Script web app URL before deploying.
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx6sDWEHgKCMuCX323tedurBbplmGscmzfrEMZb12gMrbBVP-OwT3gyx2XaGRsaBE5J/exec'; // <-- replace
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_NpL-a7XhzqcJzWFTwuCwUs2X2v7iHBWjD-iqwZPJieZ2CWwIbej5ltAQRsj-0diAPQ/exec'; // <-- replace
 const FRONTEND_SECRET = ''; // leave blank in production; server validates
 
 const $ = id => document.getElementById(id);
